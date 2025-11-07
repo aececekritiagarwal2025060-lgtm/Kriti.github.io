@@ -1,0 +1,209 @@
+<!doctype html>
+<html lang="en">
+
+<head>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width,initial-scale=1" />
+<title>Surprise Page — Snail</title>
+
+<link href="https://fonts.googleapis.com/css2?family=Baloo+2:wght@400;700&display=swap" rel="stylesheet">
+
+<style>
+:root{
+--bg1:#1E1E2F;
+--bg2:#3B2E5A;
+--card-bg: rgba(255,255,255,0.1);
+--text-light:#FFD6FF;
+}
+
+*{box-sizing:border-box;margin:0;padding:0}
+html,body{height:100%;font-family:'Baloo 2',cursive;overflow:hidden}
+
+body{
+background: radial-gradient(circle at 10% 20%, #2E1A47 0%, transparent 40%),
+radial-gradient(circle at 80% 10%, #332244 0%, transparent 40%),
+radial-gradient(circle at 30% 90%, #241B35 0%, transparent 40%),
+linear-gradient(135deg,var(--bg1),var(--bg2));
+display:flex;
+align-items:center;
+justify-content:center;
+flex-direction:column;
+color:var(--text-light);
+position:relative;
+}
+
+h1{
+font-size:clamp(28px,5vw,60px);
+color:#FFD6FF;
+text-shadow:2px 2px 12px rgba(255,255,255,0.4);
+margin-bottom:30px;
+text-align:center;
+z-index:2;
+position:relative;
+}
+
+.card-container{
+display:flex;
+flex-direction:row;
+gap:30px;
+align-items:center;
+justify-content:center;
+height:70vh;
+width:90vw;
+z-index:2;
+position:relative;
+}
+
+.card{
+background:var(--card-bg);
+width:28%;
+height:100%;
+display:flex;
+flex-direction:column;
+align-items:center;
+justify-content:flex-end;
+border-radius:20px;
+box-shadow:0 0 30px rgba(255,182,193,0.4);
+backdrop-filter:blur(12px);
+font-size:1.5rem;
+color:#FFF4E0;
+text-align:center;
+position:relative;
+overflow:hidden;
+transition:transform 0.4s, box-shadow 0.4s;
+}
+
+.card img {
+position:absolute;
+width:100%;
+height:85%;
+object-fit:cover;
+bottom:15%;
+border-radius:20px;
+z-index:-1;
+}
+
+.card-text {
+margin-bottom:15px;
+font-size:1.4rem;
+font-weight:bold;
+text-shadow:1px 1px 5px rgba(0,0,0,0.4);
+}
+
+.card:hover{
+transform:scale(1.05);
+box-shadow:0 0 40px rgba(255,255,255,0.6);
+}
+
+.confetti{
+position:absolute;
+width:10px;
+height:18px;
+border-radius:2px;
+opacity:0.9;
+z-index:3;
+}
+
+@keyframes rise{
+0%{transform:translateY(0) rotate(0deg);opacity:1;}
+100%{transform:translateY(-100vh) rotate(720deg);opacity:0;}
+}
+
+@media(max-width:768px){
+.card-container{flex-direction:column;height:auto;}
+.card{width:90%;height:150px;}
+}
+
+/* ✅ Fireworks Canvas (Background) */
+#fireCanvas {
+position: fixed;
+top: 0;
+left: 0;
+width: 100vw;
+height: 100vh;
+z-index: 0; /* stays behind all content */
+pointer-events: none;
+}
+</style>
+</head>
+
+<body>
+
+<canvas id="fireCanvas"></canvas>
+
+<h1>💝 Surprise for You 💝</h1>
+
+<div class="card-container">
+
+<div class="card" onclick="window.location.href='password.html'" style="cursor:pointer;">
+<img src="https://m.media-amazon.com/images/I/715sfjyOQBL._SL1000_.jpg" alt="Birthday Cake">
+<div class="card-text">🎂 Let's Celebrate Birthday 🎂</div>
+</div>
+
+<div class="card" onclick="window.location.href='card2.html'" style="cursor:pointer;">
+<img src="images/card2.jpeg" alt="Birthday Bond">
+<div class="card-text">💫 Our Five Years of Bond 💫</div>
+</div>
+
+<div class="card" onclick="window.location.href='card3.html'" style="cursor:pointer;">
+<img src="https://thumbs.dreamstime.com/b/cute-cartoon-snail-birthday-party-hat-design-suitable-t-shirt-printing-cute-cartoon-snail-birthday-party-hat-design-345339911.jpg" alt="Snail Birthday">
+<div class="card-text">💖 Special Wish for Special One 💖</div>
+</div>
+
+</div>
+
+<script>
+/* 🎊 Confetti Effect */
+const confColors=['#FFD6FF','#B5EAEA','#FFB5E8','#C5FAD5','#FFF9C4','#A7FFE4'];
+for(let i=0;i<150;i++){
+const c=document.createElement('div');
+c.className='confetti';
+c.style.background=confColors[Math.floor(Math.random()*confColors.length)];
+c.style.left=Math.random()*100+'%';
+c.style.bottom=0;
+c.style.width=(6+Math.random()*10)+'px';
+c.style.height=(6+Math.random()*14)+'px';
+const dur=(2+Math.random()*3).toFixed(2)+'s';
+c.style.animation=`rise ${dur} ease-out forwards`;
+c.style.animationDelay=(Math.random()*2)+'s';
+document.body.appendChild(c);
+setTimeout(()=>c.remove(), (parseFloat(dur)+2)*1000);
+}
+
+/* 🎆 Fireworks Background */
+const canvas=document.getElementById('fireCanvas');
+const ctx=canvas.getContext('2d');
+canvas.width=innerWidth;
+canvas.height=innerHeight;
+let particles=[];
+
+function boom(x,y){
+for(let i=0;i<60;i++){
+particles.push({
+x:x,y:y,
+dx:Math.random()*6-3,
+dy:Math.random()*6-3,
+life:100,
+color:`hsl(${Math.random()*360},100%,60%)`
+});
+}
+}
+
+setInterval(()=>boom(Math.random()*innerWidth,Math.random()*innerHeight),1000);
+
+(function animate(){
+ctx.clearRect(0,0,canvas.width,canvas.height);
+particles.forEach((p,i)=>{
+p.x+=p.dx;
+p.y+=p.dy;
+p.life--;
+ctx.fillStyle=p.color;
+ctx.fillRect(p.x,p.y,3,3);
+if(p.life<=0)particles.splice(i,1);
+});
+requestAnimationFrame(animate);
+})();
+</script>
+
+</body>
+</html>
